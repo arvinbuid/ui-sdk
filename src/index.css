@@ -20,6 +20,19 @@
     --ui-font-sans: var(--sans);
     --ui-font-mono: var(--mono);
 
+    /* Point ui-sdk's tokens at this app's palette. Unlayered rules outrank
+       @layer ui-sdk, so these win over the defaults in web.css. */
+    --ui-background: var(--bg);
+    --ui-foreground: var(--text-h);
+    --ui-muted: var(--code-bg);
+    --ui-muted-foreground: var(--text);
+    --ui-border: var(--border);
+    --ui-input: var(--border);
+    --ui-ring: var(--accent-bg);
+    --ui-ring-border: var(--accent);
+    --ui-radius: 10px;
+    --ui-font-size: 1rem;
+
     font: 18px/145% var(--sans);
     letter-spacing: 0.18px;
     color-scheme: light dark;
@@ -98,4 +111,38 @@ h2 {
 }
 p {
     margin: 0;
+}
+
+/* Search demo */
+.search-demo {
+    width: 100%;
+    max-width: 520px;
+    margin: 0 auto;
+    padding: 72px 24px;
+    text-align: start;
+}
+
+.search-field {
+    height: 48px;
+    padding-inline: 14px;
+}
+
+.search-field:has([data-slot="input-clear"]) {
+    padding-inline-end: 10px;
+}
+
+.search-field-icon {
+    display: inline-flex;
+    flex-shrink: 0;
+}
+
+.search-field [data-slot="input"] {
+    font-size: 1rem;
+}
+
+/* The group provides the clear button; hide the browser's own. */
+.search-field [data-slot="input"]::-webkit-search-cancel-button,
+.search-field [data-slot="input"]::-webkit-search-decoration {
+    -webkit-appearance: none;
+    appearance: none;
 }
